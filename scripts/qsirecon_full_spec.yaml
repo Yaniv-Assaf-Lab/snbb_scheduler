@@ -108,11 +108,15 @@ nodes:
   # TRACTOGRAPHY
   # ═══════════════════════════════════════════════════════════════════════════
 
+  # Each SIFT2 tractography node needs its own qsirecon_suffix: QSIRecon names the
+  # SIFT2 outputs model-sift2_streamlineweights.csv / model-sift2_mu.txt with no
+  # tracking-algorithm entity, so two nodes sharing a suffix overwrite each other's weights.
+
   # --- Probabilistic (iFOD2) ---
   - action: tractography
     name: track_ifod2
     software: MRTrix3
-    qsirecon_suffix: MRtrix3_act-HSVS
+    qsirecon_suffix: MRtrix3_act-HSVS_prob
     input: msmt_csd
     parameters:
       method_5tt: hsvs
@@ -133,7 +137,7 @@ nodes:
   - action: tractography
     name: track_sdstream
     software: MRTrix3
-    qsirecon_suffix: MRtrix3_act-HSVS
+    qsirecon_suffix: MRtrix3_act-HSVS_det
     input: msmt_csd
     parameters:
       method_5tt: hsvs

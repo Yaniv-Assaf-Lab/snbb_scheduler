@@ -284,7 +284,8 @@ derivatives/qsirecon-MRtrix3_act-HSVS/sub-XX/ses-YY/dwi/
   ├── *AMICONODDI*.nii.gz       ← NODDI scalars
   ├── *DIPYMAPMRI*.nii.gz       ← MAP-MRI scalars
   ├── *DSIStudio*.nii.gz        ← GQI scalars
-  ├── *MRtrix3_act-HSVS*.tck    ← tractograms (iFOD2, SD_Stream)
+  ├── *MRtrix3_act-HSVS*        ← MSMT-CSD FODs; tractograms + SIFT2 weights in
+  │                               qsirecon-MRtrix3_act-HSVS_prob/ (iFOD2) and _det/ (SD_Stream)
   ├── *MRtrix3_act-HSVS*_connectivity*.csv  ← connectivity matrices
   └── *pyAFQ_TRACTOMETRY*/      ← along-tract profiles
 ```
