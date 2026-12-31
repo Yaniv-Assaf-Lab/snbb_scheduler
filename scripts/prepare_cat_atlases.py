@@ -70,8 +70,8 @@ ATLASES = [
     "HCPex", "TianS1", "TianS2", "TianS3", "TianS4",
 ]
 
-DEFAULT_ATLAS_PACK_DIR = Path("/media/storage/Projects/snbb-atlas-pack/qsirecon_ext")
-DEFAULT_OUT_DIR = Path("/media/storage/yalab-dev/snbb_scheduler/derivatives/cat12_atlases")
+DEFAULT_ATLAS_PACK_DIR = Path("/home/yalab_dev/snbb_processing/qsirecon_ext/qsirecon_ext")
+DEFAULT_OUT_DIR = Path("/home/yalab_dev/snbb_processing/qsirecon_ext/cat12_atlases")
 
 
 def convert_one(name: str, pack_dir: Path, out_dir: Path, force: bool = False) -> None:
