@@ -124,9 +124,12 @@ def run(
 
         state = load_state(config)
 
-        if not skip_monitor and not state.empty:
+        if not state.empty:
             try:
-                updated = update_state_from_sacct(state, audit)
+                if not skip_monitor:
+                    updated = update_state_from_sacct(state, audit)
+                else:
+                    updated = state
                 updated = reconcile_with_filesystem(
                     updated, config, audit, cache=cache, completion_cache=cc
                 )
@@ -135,7 +138,7 @@ def run(
                     state = updated
             except Exception as exc:  # noqa: BLE001
                 logging.getLogger(__name__).warning("Monitor update failed: %s", exc)
-
+                
         if force:
             click.echo("  --force: skipping in-flight filter.")
         else:
