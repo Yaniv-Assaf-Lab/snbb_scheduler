@@ -1,0 +1,3171 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Rule-based scheduler for the SNBB neuroimaging pipeline">
+      
+      
+      
+        <link rel="canonical" href="https://galkepler.github.io/snbb_scheduler/concepts/pipeline/">
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../procedures/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/snbb_logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>The SNBB Pipeline - snbb-scheduler</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#the-snbb-pipeline" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="snbb-scheduler" class="md-header__button md-logo" aria-label="snbb-scheduler" data-md-component="logo">
+      
+  <img src="../../assets/snbb_logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            snbb-scheduler
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              The SNBB Pipeline
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="teal"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="teal"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/GalKepler/snbb_scheduler" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GalKepler/snbb_scheduler
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../installation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Installation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+  Concepts
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../configuration/" class="md-tabs__link">
+          
+  
+  
+  Configuration
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../cli/" class="md-tabs__link">
+          
+  
+  
+  CLI
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../guides/getting-started/" class="md-tabs__link">
+          
+  
+  
+  Guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../methods_procedures/" class="md-tabs__link">
+          
+  
+  
+  Methods
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../reference/state-file/" class="md-tabs__link">
+          
+  
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../api/" class="md-tabs__link">
+          
+  
+  
+  API
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="snbb-scheduler" class="md-nav__button md-logo" aria-label="snbb-scheduler" data-md-component="logo">
+      
+  <img src="../../assets/snbb_logo.png" alt="logo">
+
+    </a>
+    snbb-scheduler
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/GalKepler/snbb_scheduler" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GalKepler/snbb_scheduler
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The SNBB Pipeline
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The SNBB Pipeline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#pipeline-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pipeline overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bids-dicom-to-bids-conversion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        bids — DICOM to BIDS conversion
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="bids — DICOM to BIDS conversion">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-it-does" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What it does
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#expected-outputs-completion-markers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Expected outputs (completion markers)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bids_post-bids-fieldmap-post-processing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        bids_post — BIDS fieldmap post-processing
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="bids_post — BIDS fieldmap post-processing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-it-does_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What it does
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#completion-marker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Completion marker
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#defacing-t1w-t2w-defacing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        defacing — T1w / T2w defacing
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="defacing — T1w / T2w defacing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-it-does_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What it does
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-defacing-matters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why defacing matters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#completion-marker_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Completion marker
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#qsiprep-dwi-preprocessing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        qsiprep — DWI preprocessing
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="qsiprep — DWI preprocessing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-it-does_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What it does
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#completion-markers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Completion markers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#local-scratch-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Local-scratch mode
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#freesurfer-cortical-reconstruction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        freesurfer — Cortical reconstruction
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="freesurfer — Cortical reconstruction">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-it-does_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What it does
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#completion-check-specialized" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Completion check (specialized)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#output" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#qsirecon-tractography-and-connectivity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        qsirecon — Tractography and connectivity
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="qsirecon — Tractography and connectivity">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-it-does_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What it does
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What it does">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#stage-1-diffusion-scalar-model-fitting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 1 — Diffusion scalar model fitting
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stage-2-mni-template-mapping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 2 — MNI template mapping
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stage-3-msmt-csd-fibre-orientation-distribution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 3 — MSMT-CSD fibre orientation distribution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stage-4-tractography-with-anatomically-constrained-tractography-act" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 4 — Tractography with anatomically constrained tractography (ACT)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stage-5-connectivity-matrices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 5 — Connectivity matrices
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stage-6-pyafq-tractometry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 6 — pyAFQ tractometry
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#completion-check-specialized_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Completion check (specialized)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data-flow-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data flow summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../procedures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Procedures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../state-machine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    State Machine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Configuration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../configuration/completion-markers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Completion Markers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../configuration/slurm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Slurm Settings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../configuration/audit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Audit & Email
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CLI
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cli/run/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    run
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cli/manifest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    manifest
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cli/status/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    status
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cli/session-status/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    session-status
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cli/monitor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    monitor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cli/retry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    retry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cli/audit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    audit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/apptainer-images/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apptainer Images
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/adding-procedure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adding a Procedure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/forcing-rerun/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Forcing a Rerun
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/monitoring-jobs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monitoring Jobs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/debugging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Debugging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/cron-setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cron / Systemd Setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/email-setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Email Setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/pipeline-ci/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pipeline CI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Methods
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Methods
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../methods_procedures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Processing Pipeline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/state-file/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    State File
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/audit-log/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Audit Log
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/scripts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Shell Scripts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    config
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/sessions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    sessions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/checks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    checks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/rules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    rules
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/manifest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    manifest
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/submit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    submit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/monitor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    monitor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/audit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    audit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#pipeline-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pipeline overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bids-dicom-to-bids-conversion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        bids — DICOM to BIDS conversion
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="bids — DICOM to BIDS conversion">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-it-does" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What it does
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#expected-outputs-completion-markers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Expected outputs (completion markers)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bids_post-bids-fieldmap-post-processing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        bids_post — BIDS fieldmap post-processing
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="bids_post — BIDS fieldmap post-processing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-it-does_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What it does
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#completion-marker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Completion marker
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#defacing-t1w-t2w-defacing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        defacing — T1w / T2w defacing
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="defacing — T1w / T2w defacing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-it-does_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What it does
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-defacing-matters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why defacing matters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#completion-marker_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Completion marker
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#qsiprep-dwi-preprocessing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        qsiprep — DWI preprocessing
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="qsiprep — DWI preprocessing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-it-does_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What it does
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#completion-markers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Completion markers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#local-scratch-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Local-scratch mode
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#freesurfer-cortical-reconstruction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        freesurfer — Cortical reconstruction
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="freesurfer — Cortical reconstruction">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-it-does_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What it does
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#completion-check-specialized" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Completion check (specialized)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#output" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#qsirecon-tractography-and-connectivity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        qsirecon — Tractography and connectivity
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="qsirecon — Tractography and connectivity">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-it-does_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What it does
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What it does">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#stage-1-diffusion-scalar-model-fitting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 1 — Diffusion scalar model fitting
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stage-2-mni-template-mapping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 2 — MNI template mapping
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stage-3-msmt-csd-fibre-orientation-distribution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 3 — MSMT-CSD fibre orientation distribution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stage-4-tractography-with-anatomically-constrained-tractography-act" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 4 — Tractography with anatomically constrained tractography (ACT)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stage-5-connectivity-matrices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 5 — Connectivity matrices
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stage-6-pyafq-tractometry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 6 — pyAFQ tractometry
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#completion-check-specialized_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Completion check (specialized)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data-flow-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data flow summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="the-snbb-pipeline">The SNBB Pipeline<a class="headerlink" href="#the-snbb-pipeline" title="Permanent link">&para;</a></h1>
+<p>This page describes what each procedure actually does — the tools, the science, the inputs, and the outputs. All procedures run inside <a href="https://apptainer.org/">Apptainer</a> containers (except <code>bids_post</code> and <code>defacing</code>, which are pure Python/FSL).</p>
+<hr />
+<h2 id="pipeline-overview">Pipeline overview<a class="headerlink" href="#pipeline-overview" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>DICOM
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>  └─▶ bids          DICOM → BIDS (heudiconv)
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>        └─▶ bids_post    Derive DWI fieldmap EPI, add IntendedFor
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>              ├─▶ defacing       Deface T1w / T2w (FSL fsl_deface)
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>              ├─▶ qsiprep        DWI preprocessing (QSIPrep)
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>              │     └─▶ qsirecon  Tractography &amp; connectivity (QSIRecon / MRtrix3)
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>              └─▶ freesurfer     Cortical reconstruction (FreeSurfer recon-all)
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>                    └─▶ qsirecon  (same node, waits for both)
+</code></pre></div>
+<hr />
+<h2 id="bids-dicom-to-bids-conversion"><code>bids</code> — DICOM to BIDS conversion<a class="headerlink" href="#bids-dicom-to-bids-conversion" title="Permanent link">&para;</a></h2>
+<p><strong>Tool:</strong> <a href="https://heudiconv.readthedocs.io/">heudiconv</a> 1.3.4 via Apptainer
+<strong>BIDS spec:</strong> <a href="https://bids.neuroimaging.io/">bids.neuroimaging.io</a>
+<strong>Scope:</strong> session
+<strong>Slurm resources:</strong> 4 h, 8 GB RAM, 4 CPUs</p>
+<h3 id="what-it-does">What it does<a class="headerlink" href="#what-it-does" title="Permanent link">&para;</a></h3>
+<p>Converts raw DICOM files for one session into <a href="https://bids.neuroimaging.io/">BIDS</a> format using <a href="https://heudiconv.readthedocs.io/">heudiconv</a> with a site-specific heuristic (<code>scripts/heuristic.py</code>). heudiconv reads DICOM metadata, applies the heuristic to decide which series goes where, runs <code>dcm2niix</code> for NIfTI conversion, and writes properly named files with JSON sidecars.</p>
+<h3 id="expected-outputs-completion-markers">Expected outputs (completion markers)<a class="headerlink" href="#expected-outputs-completion-markers" title="Permanent link">&para;</a></h3>
+<p>All of the following must be present in <code>bids_root/sub-XX/ses-YY/</code> for the session to be considered complete:</p>
+<table>
+<thead>
+<tr>
+<th>File pattern</th>
+<th>Modality</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>anat/*_T1w.nii.gz</code></td>
+<td>Structural T1-weighted</td>
+</tr>
+<tr>
+<td><code>dwi/*dir-AP*_dwi.nii.gz</code> / <code>.bvec</code> / <code>.bval</code></td>
+<td>DWI — AP phase-encode direction</td>
+</tr>
+<tr>
+<td><code>dwi/*dir-PA*_dwi.nii.gz</code></td>
+<td>DWI — PA reverse phase-encode (6 directions, b=1000)</td>
+</tr>
+<tr>
+<td><code>fmap/*acq-func_dir-AP*epi.nii.gz</code></td>
+<td>Functional fieldmap — AP</td>
+</tr>
+<tr>
+<td><code>fmap/*acq-func_dir-PA*epi.nii.gz</code></td>
+<td>Functional fieldmap — PA</td>
+</tr>
+<tr>
+<td><code>func/*task-rest_bold.nii.gz</code></td>
+<td>Resting-state fMRI</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="bids_post-bids-fieldmap-post-processing"><code>bids_post</code> — BIDS fieldmap post-processing<a class="headerlink" href="#bids_post-bids-fieldmap-post-processing" title="Permanent link">&para;</a></h2>
+<p><strong>Tool:</strong> Custom Python script (<code>scripts/snbb_bids_post.py</code>)
+<strong>Scope:</strong> session
+<strong>Slurm resources:</strong> 30 min, 2 GB RAM, 1 CPU</p>
+<h3 id="what-it-does_1">What it does<a class="headerlink" href="#what-it-does_1" title="Permanent link">&para;</a></h3>
+<p>heudiconv writes the short reverse phase-encode DWI acquisition as a DWI series in <code>dwi/</code>, but QSIPrep expects the corresponding fieldmap to live in <code>fmap/</code> as a proper EPI fieldmap. This script bridges that gap in three steps:</p>
+<p><strong>Step 1 — Derive the DWI fieldmap EPI</strong>
+Reads each <code>dwi/*_dir-PA_dwi.nii.gz</code> and its companion <code>.bval</code>. Identifies b=0 volumes (bval &lt; 100 s/mm²) and computes their mean to produce a single 3-D b0 image. Writes the result to <code>fmap/*_acq-dwi_dir-PA_epi.nii.gz</code> with a JSON sidecar.</p>
+<p><strong>Step 2 — Add <code>IntendedFor</code> fields</strong>
+Updates every <code>fmap/*_epi.json</code> to include a BIDS-compliant <code>IntendedFor</code> field:
+- <code>acq-dwi</code> fieldmaps → point to <code>dwi/*_dir-AP_dwi.nii.gz</code> (AP only)
+- <code>acq-func</code> fieldmaps → point to <code>func/*_bold.nii.gz</code></p>
+<p>Without <code>IntendedFor</code>, downstream tools like QSIPrep and fMRIPrep cannot determine which fieldmap applies to which scan.</p>
+<p><strong>Step 3 — Hide spurious <code>.bvec</code>/<code>.bval</code> in <code>fmap/</code></strong>
+Some heudiconv versions write <code>.bvec</code>/<code>.bval</code> alongside EPI fieldmaps. These confuse BIDS validators and downstream tools. The script renames them with a leading dot (e.g. <code>.filename.bvec</code>) to hide them without deleting them.</p>
+<h3 id="completion-marker">Completion marker<a class="headerlink" href="#completion-marker" title="Permanent link">&para;</a></h3>
+<p><code>fmap/*acq-dwi*_epi.nii.gz</code> — the derived DWI fieldmap EPI file.</p>
+<hr />
+<h2 id="defacing-t1w-t2w-defacing"><code>defacing</code> — T1w / T2w defacing<a class="headerlink" href="#defacing-t1w-t2w-defacing" title="Permanent link">&para;</a></h2>
+<p><strong>Tool:</strong> <a href="https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/">FSL</a> <code>fsl_deface</code>
+<strong>Scope:</strong> session
+<strong>Slurm resources:</strong> 1 h, 8 GB RAM, 4 CPUs</p>
+<h3 id="what-it-does_2">What it does<a class="headerlink" href="#what-it-does_2" title="Permanent link">&para;</a></h3>
+<p>Applies <code>fsl_deface</code> to every T1w and T2w image in the session's <code>anat/</code> directory to remove facial features. The defaced images are written alongside the originals using the <code>acq-defaced</code> BIDS entity:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>anat/sub-0001_ses-YY_T1w.nii.gz             ← original (kept)
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>anat/sub-0001_ses-YY_acq-defaced_T1w.nii.gz ← defaced copy
+</code></pre></div>
+<p>JSON sidecars are copied alongside each defaced image. Only files without an existing <code>acq-</code> entity are processed, preventing double-defacing.</p>
+<p><code>fsl_deface</code> uses FSL BET brain extraction and nonlinear registration to a face template to mask out the facial region. The method is conservative — it errs on the side of removing too much rather than leaving facial features.</p>
+<h3 id="why-defacing-matters">Why defacing matters<a class="headerlink" href="#why-defacing-matters" title="Permanent link">&para;</a></h3>
+<p>Raw T1w images may allow facial re-identification. SNBB shares derivatives publicly; the defaced images are what get shared while the originals remain on-site.</p>
+<h3 id="completion-marker_1">Completion marker<a class="headerlink" href="#completion-marker_1" title="Permanent link">&para;</a></h3>
+<p><code>anat/*acq-defaced*_T1w.nii.gz</code></p>
+<hr />
+<h2 id="qsiprep-dwi-preprocessing"><code>qsiprep</code> — DWI preprocessing<a class="headerlink" href="#qsiprep-dwi-preprocessing" title="Permanent link">&para;</a></h2>
+<p><strong>Tool:</strong> <a href="https://qsiprep.readthedocs.io/">QSIPrep</a> 1.1.1 via Apptainer
+<strong>Scope:</strong> session
+<strong>Slurm resources:</strong> 12 h, 20 GB RAM, 8 CPUs</p>
+<h3 id="what-it-does_3">What it does<a class="headerlink" href="#what-it-does_3" title="Permanent link">&para;</a></h3>
+<p><a href="https://qsiprep.readthedocs.io/">QSIPrep</a> is a BIDS-App for preprocessing diffusion MRI data. For each session it:</p>
+<ol>
+<li><strong>Reads all DWI sessions</strong> from the BIDS dataset simultaneously, enabling across-session head motion correction</li>
+<li><strong>Susceptibility distortion correction (SDC)</strong> using the <code>acq-dwi</code> EPI fieldmap produced by <code>bids_post</code> (Pepolar / TOPUP method: AP + PA b0 pair)</li>
+<li><strong>Head motion correction</strong> — rigid-body registration of each DWI volume to a b0 template</li>
+<li><strong>Eddy current correction</strong> — FSL eddy</li>
+<li><strong>Co-registration</strong> — DWI → T1w space using ANTs</li>
+<li><strong>Resampling</strong> to 1.6 mm isotropic voxels in T1w space (or MNI space for template maps)</li>
+<li><strong>QC metrics</strong> — per-volume and per-series quality control TSV files (<code>*desc-image_qc.tsv</code>)</li>
+</ol>
+<p>The BIDS filter file (<code>examples/bids_filters.json</code>) can be used to restrict which runs QSIPrep processes.</p>
+<h3 id="completion-markers">Completion markers<a class="headerlink" href="#completion-markers" title="Permanent link">&para;</a></h3>
+<p>All of the following must be present in <code>derivatives/qsiprep/sub-XX/</code> per session:</p>
+<table>
+<thead>
+<tr>
+<th>File pattern</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ses-*/dwi/*dir-AP*_dwi_preproc.nii.gz</code></td>
+<td>Preprocessed DWI (NIfTI)</td>
+</tr>
+<tr>
+<td><code>ses-*/dwi/*dir-AP*_dwi_preproc.bvec</code></td>
+<td>Rotated gradient vectors</td>
+</tr>
+<tr>
+<td><code>ses-*/dwi/*dir-AP*_dwi_preproc.bval</code></td>
+<td>b-values</td>
+</tr>
+<tr>
+<td><code>ses-*/dwi/*dir-AP*desc-image_qc.tsv</code></td>
+<td>QC metrics</td>
+</tr>
+</tbody>
+</table>
+<h3 id="local-scratch-mode">Local-scratch mode<a class="headerlink" href="#local-scratch-mode" title="Permanent link">&para;</a></h3>
+<p>When <code>SNBB_LOCAL_TMP_ROOT</code> is set, BIDS input and QSIPrep output are staged on the compute node's local disk to reduce NFS I/O, then rsynced back on success.</p>
+<hr />
+<h2 id="freesurfer-cortical-reconstruction"><code>freesurfer</code> — Cortical reconstruction<a class="headerlink" href="#freesurfer-cortical-reconstruction" title="Permanent link">&para;</a></h2>
+<p><strong>Tool:</strong> <a href="https://surfer.nmr.mgh.harvard.edu/">FreeSurfer</a> 8.1.0 via Apptainer
+<strong>Scope:</strong> subject
+<strong>Slurm resources:</strong> 24 h, 20 GB RAM, 8 CPUs</p>
+<h3 id="what-it-does_4">What it does<a class="headerlink" href="#what-it-does_4" title="Permanent link">&para;</a></h3>
+<p>Runs <a href="https://surfer.nmr.mgh.harvard.edu/">FreeSurfer</a> <code>recon-all</code> — the standard pipeline for cortical surface reconstruction from T1w (and optionally T2w) MRI. For each subject:</p>
+<ol>
+<li><strong>Image selection</strong> — collects all T1w images across all sessions, excludes <code>acq-defaced</code> variants, and prefers <code>rec-norm</code> (normalized) variants when available. The same two-step filter applies to T2w.</li>
+<li><strong>Multi-session input</strong> — all available T1w files are passed as separate <code>-i</code> inputs to <code>recon-all</code>, enabling within-subject averaging for improved SNR.</li>
+<li><strong>T2w pial surface refinement</strong> — when T2w images are available, <code>recon-all -T2 ... -T2pial</code> is used to improve the accuracy of the pial surface, particularly at the GM/CSF boundary.</li>
+<li><strong>Full <code>recon-all -all</code></strong> — runs the complete FreeSurfer pipeline in parallel (<code>-openmp 8</code>): skull stripping, surface tessellation, cortical parcellation (Desikan-Killiany, Brodmann, etc.), subcortical segmentation, thickness and curvature maps.</li>
+</ol>
+<p>The FreeSurfer output is written to a temporary directory first, then rsynced to the final destination to handle read-only network filesystems.</p>
+<h3 id="completion-check-specialized">Completion check (specialized)<a class="headerlink" href="#completion-check-specialized" title="Permanent link">&para;</a></h3>
+<p>The standard marker <code>scripts/recon-all.done</code> is checked, <strong>plus</strong> the number of <code>-i</code> inputs recorded in the marker file's <code>#CMDARGS</code> line must equal the number of T1w images currently available in the BIDS dataset. This catches the case where new sessions were acquired after FreeSurfer ran — the subject is automatically re-queued to incorporate the new data.</p>
+<h3 id="output">Output<a class="headerlink" href="#output" title="Permanent link">&para;</a></h3>
+<p>Standard FreeSurfer <code>SUBJECTS_DIR</code> layout under <code>derivatives/freesurfer/sub-XX/</code>:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>derivatives/freesurfer/sub-0001/
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>├── mri/           ← volumes (T1.mgz, aparc+aseg.mgz, ...)
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>├── surf/          ← surfaces (lh.white, rh.pial, ...)
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>├── label/         ← parcellation labels
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>├── stats/         ← cortical thickness, area, volume tables
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>└── scripts/
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    └── recon-all.done   ← completion marker
+</code></pre></div></p>
+<hr />
+<h2 id="qsirecon-tractography-and-connectivity"><code>qsirecon</code> — Tractography and connectivity<a class="headerlink" href="#qsirecon-tractography-and-connectivity" title="Permanent link">&para;</a></h2>
+<p><strong>Tool:</strong> <a href="https://qsirecon.readthedocs.io/">QSIRecon</a> 1.2.0 via Apptainer
+<strong>Reconstruction spec:</strong> <code>scripts/qsirecon_full_spec.yaml</code> (<code>gal_multishell_scalars</code>)
+<strong>Scope:</strong> session (depends on both <code>qsiprep</code> and <code>freesurfer</code>)
+<strong>Slurm resources:</strong> 12 h, 32 GB RAM, 8 CPUs</p>
+<h3 id="what-it-does_5">What it does<a class="headerlink" href="#what-it-does_5" title="Permanent link">&para;</a></h3>
+<p><a href="https://qsirecon.readthedocs.io/">QSIRecon</a> orchestrates a multi-step diffusion MRI reconstruction workflow defined in a YAML specification. The SNBB spec (<code>gal_multishell_scalars</code>) runs four stages:</p>
+<hr />
+<h4 id="stage-1-diffusion-scalar-model-fitting">Stage 1 — Diffusion scalar model fitting<a class="headerlink" href="#stage-1-diffusion-scalar-model-fitting" title="Permanent link">&para;</a></h4>
+<p>Three complementary models are fit to the multi-shell data:</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Software</th>
+<th>Scalars produced</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DKI</strong> — Diffusion Kurtosis Imaging</td>
+<td><a href="https://dipy.org/">DIPY</a></td>
+<td>MK, AK, RK, MKT, KFA (kurtosis); MD, AD, RD, FA (diffusion tensor)</td>
+</tr>
+<tr>
+<td><strong>NODDI</strong> — Neurite Orientation Dispersion and Density Imaging</td>
+<td><a href="https://github.com/daducci/AMICO">AMICO</a></td>
+<td>NDI (neurite density), ODI (orientation dispersion), Viso (isotropic fraction)</td>
+</tr>
+<tr>
+<td><strong>MAP-MRI</strong> — Mean Apparent Propagator MRI</td>
+<td><a href="https://dipy.org/">DIPY</a></td>
+<td>RTOP, RTAP, RTPP, NG, PA, MSD, QIV</td>
+</tr>
+<tr>
+<td><strong>GQI</strong> — Generalized Q-sampling Imaging</td>
+<td><a href="https://dsi-studio.labsolver.org/">DSI Studio</a></td>
+<td>QA, GFA, ISO, NQA, RQA</td>
+</tr>
+</tbody>
+</table>
+<p>NODDI parameters: <code>dIso=0.003</code>, <code>dPar=0.0017</code> (optimized for in-vivo brain at clinical field strengths).</p>
+<h4 id="stage-2-mni-template-mapping">Stage 2 — MNI template mapping<a class="headerlink" href="#stage-2-mni-template-mapping" title="Permanent link">&para;</a></h4>
+<p>All scalar maps from Stage 1 are warped to MNI152NLin2009cAsym space using the T1w→MNI warp from QSIPrep, enabling group-level analysis without additional registration.</p>
+<h4 id="stage-3-msmt-csd-fibre-orientation-distribution">Stage 3 — MSMT-CSD fibre orientation distribution<a class="headerlink" href="#stage-3-msmt-csd-fibre-orientation-distribution" title="Permanent link">&para;</a></h4>
+<p><a href="https://mrtrix.readthedocs.io/en/latest/constrained_spherical_deconvolution/msmt_csd.html">Multi-shell multi-tissue constrained spherical deconvolution (MSMT-CSD)</a> (<a href="https://www.mrtrix.org/">MRtrix3</a>) is used to estimate white matter (WM), grey matter (GM), and CSF fibre orientation distributions (FODs) simultaneously from the multi-shell data.</p>
+<p><strong>Response functions:</strong> pre-computed group-average response functions from 1,426 balanced subjects are used (<code>median_response_wm/gm/csf_balanced_1426.txt</code>) rather than per-subject estimation. This improves stability for subjects with pathological tissue.</p>
+<p><strong>mtnormalize:</strong> multi-tissue log-domain intensity normalisation is applied after CSD to correct for global intensity differences.</p>
+<h4 id="stage-4-tractography-with-anatomically-constrained-tractography-act">Stage 4 — Tractography with anatomically constrained tractography (ACT)<a class="headerlink" href="#stage-4-tractography-with-anatomically-constrained-tractography-act" title="Permanent link">&para;</a></h4>
+<p>Two complementary tractography algorithms are run using <a href="https://www.mrtrix.org/">MRtrix3</a>:</p>
+<table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th>Type</th>
+<th>Streamlines</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>iFOD2</strong></td>
+<td>Probabilistic</td>
+<td>1,000,000</td>
+<td>2nd-order integration, backtracking, cropped at GM/WM interface</td>
+</tr>
+<tr>
+<td><strong>SD_Stream</strong></td>
+<td>Deterministic</td>
+<td>1,000,000</td>
+<td>Streamline deflection, cropped at GM/WM interface</td>
+</tr>
+</tbody>
+</table>
+<p>Both use <strong>ACT</strong> (<a href="https://doi.org/10.1016/j.neuroimage.2012.06.005">Anatomically Constrained Tractography</a>) with a <strong>Hybrid Surface and Volume Segmentation (HSVS)</strong> 5-tissue-type (5TT) image derived from the FreeSurfer segmentation. ACT biologically constrains streamlines to begin and end in grey matter, dramatically reducing false-positive connections.</p>
+<p><strong>SIFT2</strong> (<a href="https://doi.org/10.1016/j.neuroimage.2015.05.039">Smith et al., 2015</a>) is applied to both tractograms to weight streamlines by a factor proportional to the FOD amplitude, correcting for biases introduced by tractography algorithm and FOD amplitude differences. SIFT2 weights are used in connectivity matrix construction.</p>
+<h4 id="stage-5-connectivity-matrices">Stage 5 — Connectivity matrices<a class="headerlink" href="#stage-5-connectivity-matrices" title="Permanent link">&para;</a></h4>
+<p>Structural connectivity matrices are constructed for both iFOD2 and SD_Stream tractograms using <code>tck2connectome</code>. Four connectivity measures are computed for each:</p>
+<table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sift_invnodevol_radius2_count</code></td>
+<td>SIFT2-weighted streamline count, normalised by inverse node volume</td>
+</tr>
+<tr>
+<td><code>radius2_count</code></td>
+<td>Raw streamline count</td>
+</tr>
+<tr>
+<td><code>sift_radius2_count</code></td>
+<td>SIFT2-weighted streamline count</td>
+</tr>
+<tr>
+<td><code>radius2_meanlength</code></td>
+<td>Mean streamline length</td>
+</tr>
+</tbody>
+</table>
+<p>Atlases are applied from <code>SNBB_ATLASES_DIR</code> (by default: <code>4S156Parcels</code> and <code>Schaefer2018N100n7Tian2020S1</code>).</p>
+<h4 id="stage-6-pyafq-tractometry">Stage 6 — pyAFQ tractometry<a class="headerlink" href="#stage-6-pyafq-tractometry" title="Permanent link">&para;</a></h4>
+<p><a href="https://yeatmanlab.github.io/pyAFQ/">pyAFQ</a> recognises ~24 major white matter bundles from the iFOD2 tractogram using atlas-based bundle recognition and extracts tissue property profiles sampled at 100 nodes along each bundle. This produces along-tract scalar maps (FA, MD, DKI metrics, etc.) for tract-specific microstructure analysis.</p>
+<h3 id="completion-check-specialized_1">Completion check (specialized)<a class="headerlink" href="#completion-check-specialized_1" title="Permanent link">&para;</a></h3>
+<p>The number of <code>ses-*</code> subdirectories in the QSIRecon output must match the number of <code>ses-*</code> directories in the corresponding QSIPrep subject output. This ensures re-queuing when new sessions are processed by QSIPrep.</p>
+<hr />
+<h2 id="data-flow-summary">Data flow summary<a class="headerlink" href="#data-flow-summary" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>DICOM
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>  │
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>  ▼
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>bids_root/sub-XX/ses-YY/
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>  ├── anat/*_T1w.nii.gz
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>  ├── dwi/*_dir-AP_dwi.{nii.gz,bvec,bval}
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>  ├── dwi/*_dir-PA_dwi.nii.gz        ← b0 volumes only
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>  ├── fmap/*_acq-func_*.nii.gz        ← written by heudiconv
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>  ├── fmap/*_acq-dwi_dir-PA_epi.nii.gz  ← derived by bids_post
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>  ├── fmap/*_epi.json (IntendedFor)   ← updated by bids_post
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>  └── func/*_bold.nii.gz
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>  │
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>  ▼ (defacing)
+<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>  └── anat/*_acq-defaced_T1w.nii.gz
+<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a>  │
+<a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a>  ▼ (qsiprep)
+<a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a>derivatives/qsiprep/sub-XX/ses-YY/dwi/
+<a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a>  ├── *_dwi_preproc.{nii.gz,bvec,bval}
+<a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a>  └── *_desc-image_qc.tsv
+<a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a>  │
+<a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a>  ├── ▼ (freesurfer)
+<a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a>  │ derivatives/freesurfer/sub-XX/
+<a id="__codelineno-3-23" name="__codelineno-3-23" href="#__codelineno-3-23"></a>  │   ├── mri/ surf/ label/ stats/
+<a id="__codelineno-3-24" name="__codelineno-3-24" href="#__codelineno-3-24"></a>  │   └── scripts/recon-all.done
+<a id="__codelineno-3-25" name="__codelineno-3-25" href="#__codelineno-3-25"></a>  │
+<a id="__codelineno-3-26" name="__codelineno-3-26" href="#__codelineno-3-26"></a>  ▼ (qsirecon — waits for both qsiprep + freesurfer)
+<a id="__codelineno-3-27" name="__codelineno-3-27" href="#__codelineno-3-27"></a>derivatives/qsirecon-MRtrix3_act-HSVS/sub-XX/ses-YY/dwi/
+<a id="__codelineno-3-28" name="__codelineno-3-28" href="#__codelineno-3-28"></a>  ├── *DIPYDKI*.nii.gz          ← DKI scalars
+<a id="__codelineno-3-29" name="__codelineno-3-29" href="#__codelineno-3-29"></a>  ├── *AMICONODDI*.nii.gz       ← NODDI scalars
+<a id="__codelineno-3-30" name="__codelineno-3-30" href="#__codelineno-3-30"></a>  ├── *DIPYMAPMRI*.nii.gz       ← MAP-MRI scalars
+<a id="__codelineno-3-31" name="__codelineno-3-31" href="#__codelineno-3-31"></a>  ├── *DSIStudio*.nii.gz        ← GQI scalars
+<a id="__codelineno-3-32" name="__codelineno-3-32" href="#__codelineno-3-32"></a>  ├── *MRtrix3_act-HSVS*.tck    ← tractograms (iFOD2, SD_Stream)
+<a id="__codelineno-3-33" name="__codelineno-3-33" href="#__codelineno-3-33"></a>  ├── *MRtrix3_act-HSVS*_connectivity*.csv  ← connectivity matrices
+<a id="__codelineno-3-34" name="__codelineno-3-34" href="#__codelineno-3-34"></a>  └── *pyAFQ_TRACTOMETRY*/      ← along-tract profiles
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "content.code.copy", "content.code.annotate", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,2506 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Rule-based scheduler for the SNBB neuroimaging pipeline">
+      
+      
+      
+        <link rel="canonical" href="https://galkepler.github.io/snbb_scheduler/methods_procedures/">
+      
+      
+        <link rel="prev" href="../guides/pipeline-ci/">
+      
+      
+        <link rel="next" href="../reference/state-file/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/snbb_logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Processing Pipeline - snbb-scheduler</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#processing-pipeline" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="snbb-scheduler" class="md-header__button md-logo" aria-label="snbb-scheduler" data-md-component="logo">
+      
+  <img src="../assets/snbb_logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            snbb-scheduler
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Processing Pipeline
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="teal"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="teal"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/GalKepler/snbb_scheduler" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GalKepler/snbb_scheduler
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../installation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Installation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../concepts/" class="md-tabs__link">
+          
+  
+  
+  Concepts
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../configuration/" class="md-tabs__link">
+          
+  
+  
+  Configuration
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../cli/" class="md-tabs__link">
+          
+  
+  
+  CLI
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../guides/getting-started/" class="md-tabs__link">
+          
+  
+  
+  Guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="./" class="md-tabs__link">
+          
+  
+  
+  Methods
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../reference/state-file/" class="md-tabs__link">
+          
+  
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../api/" class="md-tabs__link">
+          
+  
+  
+  API
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="snbb-scheduler" class="md-nav__button md-logo" aria-label="snbb-scheduler" data-md-component="logo">
+      
+  <img src="../assets/snbb_logo.png" alt="logo">
+
+    </a>
+    snbb-scheduler
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/GalKepler/snbb_scheduler" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GalKepler/snbb_scheduler
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../concepts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../concepts/pipeline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The SNBB Pipeline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../concepts/procedures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Procedures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../concepts/state-machine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    State Machine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Configuration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/completion-markers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Completion Markers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/slurm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Slurm Settings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/audit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Audit & Email
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CLI
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli/run/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    run
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli/manifest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    manifest
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli/status/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    status
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli/session-status/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    session-status
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli/monitor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    monitor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli/retry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    retry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli/audit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    audit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/apptainer-images/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apptainer Images
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/adding-procedure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adding a Procedure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/forcing-rerun/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Forcing a Rerun
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/monitoring-jobs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monitoring Jobs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/debugging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Debugging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/cron-setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cron / Systemd Setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/email-setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Email Setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/pipeline-ci/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pipeline CI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Methods
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Methods
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Processing Pipeline
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Processing Pipeline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#dicom-to-bids-conversion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DICOM to BIDS Conversion
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#post-bids-fieldmap-processing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Post-BIDS Fieldmap Processing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#anatomical-image-defacing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Anatomical Image Defacing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#diffusion-mri-preprocessing-qsiprep" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diffusion MRI Preprocessing — QSIPrep
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#voxel-and-surface-based-morphometry-cat12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Voxel- and Surface-Based Morphometry — CAT12
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cortical-surface-reconstruction-freesurfer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cortical Surface Reconstruction — FreeSurfer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#diffusion-mri-reconstruction-and-tractography-qsirecon" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diffusion MRI Reconstruction and Tractography — QSIRecon
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Diffusion MRI Reconstruction and Tractography — QSIRecon">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#microstructural-model-fitting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Microstructural Model Fitting
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#template-registration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Template Registration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fiber-orientation-estimation-and-tractography" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fiber Orientation Estimation and Tractography
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#structural-connectivity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Structural Connectivity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#white-matter-bundle-tractometry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        White Matter Bundle Tractometry
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/state-file/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    State File
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/audit-log/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Audit Log
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/scripts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Shell Scripts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    config
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/sessions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    sessions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/checks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    checks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/rules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    rules
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/manifest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    manifest
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/submit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    submit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/monitor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    monitor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/audit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    audit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#dicom-to-bids-conversion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DICOM to BIDS Conversion
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#post-bids-fieldmap-processing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Post-BIDS Fieldmap Processing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#anatomical-image-defacing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Anatomical Image Defacing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#diffusion-mri-preprocessing-qsiprep" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diffusion MRI Preprocessing — QSIPrep
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#voxel-and-surface-based-morphometry-cat12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Voxel- and Surface-Based Morphometry — CAT12
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cortical-surface-reconstruction-freesurfer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cortical Surface Reconstruction — FreeSurfer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#diffusion-mri-reconstruction-and-tractography-qsirecon" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diffusion MRI Reconstruction and Tractography — QSIRecon
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Diffusion MRI Reconstruction and Tractography — QSIRecon">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#microstructural-model-fitting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Microstructural Model Fitting
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#template-registration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Template Registration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fiber-orientation-estimation-and-tractography" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fiber Orientation Estimation and Tractography
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#structural-connectivity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Structural Connectivity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#white-matter-bundle-tractometry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        White Matter Bundle Tractometry
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="processing-pipeline">Processing Pipeline<a class="headerlink" href="#processing-pipeline" title="Permanent link">&para;</a></h1>
+<p>This section describes the automated MRI processing pipeline implemented at the Strauss Neuroplasticity Brain Bank (SNBB). All processing stages were orchestrated by a custom rule-based scheduler that submitted jobs to a Slurm high-performance computing cluster, ensuring reproducibility and minimal manual intervention. The pipeline comprised seven sequential stages executed in dependency order: (1) DICOM to BIDS conversion, (2) post-conversion fieldmap processing, (3) anatomical image defacing, (4) diffusion MRI preprocessing, (5) voxel- and surface-based morphometry, (6) cortical surface reconstruction, and (7) diffusion MRI reconstruction and tractography. All neuroimaging tools were executed within Apptainer containers to guarantee version-locked, reproducible environments across compute nodes. Data were organized according to the Brain Imaging Data Structure (BIDS) specification throughout all stages (Gorgolewski et al., 2016).</p>
+<h2 id="dicom-to-bids-conversion">DICOM to BIDS Conversion<a class="headerlink" href="#dicom-to-bids-conversion" title="Permanent link">&para;</a></h2>
+<p>Raw DICOM files were converted to NIfTI format and organized into a BIDS-compliant directory structure using HeuDiConv 1.3.4 (Halchenko et al., 2024) with dcm2niix as the conversion backend (Li et al., 2016). A custom Python heuristic file mapped Siemens scanner protocol names to BIDS-compliant filenames and directory structures. The heuristic supported both current (2024+) and legacy protocol naming conventions used at the scanning site. Converted modalities included T1-weighted MPRAGE, T2-weighted SPC, FLAIR, multi-shell diffusion MRI (anterior–posterior and posterior–anterior phase-encoding directions), spin-echo field maps for functional distortion correction, resting-state fMRI, and multiple task fMRI paradigms. Siemens bias-field-corrected reconstructions (NORM) were stored with the BIDS <code>rec-norm</code> entity. Scanner-derived diffusion maps (ADC, FA, ColFA), localizer sequences, and IR-EPI TI series were excluded from conversion. Key HeuDiConv flags included <code>--converter dcm2niix</code>, <code>--bids notop</code> (to suppress top-level BIDS metadata regeneration on re-runs), and <code>--grouping all</code>.</p>
+<h2 id="post-bids-fieldmap-processing">Post-BIDS Fieldmap Processing<a class="headerlink" href="#post-bids-fieldmap-processing" title="Permanent link">&para;</a></h2>
+<p>Following DICOM conversion, a custom Python post-processing script (using nibabel and NumPy) performed three operations on each session's BIDS output. First, b=0 volumes (b &lt; 100 s/mm²) were extracted from the posterior–anterior (PA) phase-encoded DWI acquisition, and their mean was computed to produce a three-dimensional b0 fieldmap EPI image, which was written to the <code>fmap/</code> directory with the BIDS <code>acq-dwi</code> entity alongside a copy of the original JSON sidecar. Second, <code>IntendedFor</code> fields were added to all fieldmap JSON sidecars to establish the BIDS-required linkage between field maps and their target acquisitions: DWI field maps (<code>acq-dwi</code>) were linked to anterior–posterior DWI files, and functional field maps (<code>acq-func</code>) were linked to BOLD runs. Third, spurious <code>.bvec</code> and <code>.bval</code> files in the <code>fmap/</code> directory — artifacts of the DWI-derived fieldmap creation — were hidden by prepending a dot to their filenames to prevent interference with downstream BIDS validators and processing tools.</p>
+<h2 id="anatomical-image-defacing">Anatomical Image Defacing<a class="headerlink" href="#anatomical-image-defacing" title="Permanent link">&para;</a></h2>
+<p>To protect participant privacy, all T1-weighted and T2-weighted anatomical images were defaced using <code>fsl_deface</code> from the FMRIB Software Library (FSL; Jenkinson et al., 2012). Defaced copies were written alongside the original images using the BIDS <code>acq-defaced</code> entity (e.g., <code>sub-XXXX_ses-YY_acq-defaced_T1w.nii.gz</code>), preserving the originals for processing steps that require intact facial geometry. JSON sidecars were copied alongside each defaced image.</p>
+<h2 id="diffusion-mri-preprocessing-qsiprep">Diffusion MRI Preprocessing — QSIPrep<a class="headerlink" href="#diffusion-mri-preprocessing-qsiprep" title="Permanent link">&para;</a></h2>
+<p>Diffusion MRI data were preprocessed using QSIPrep 1.1.1 (Cieslak et al., 2021), executed via Apptainer. Preprocessing was performed per session and included susceptibility distortion correction, eddy current correction, motion correction, and anatomical coregistration. Preprocessed diffusion data were resampled to an isotropic voxel size of 1.6 mm. The MNI152NLin2009cAsym template was used as the anatomical reference space, with a sessionwise anatomical reference strategy. A BIDS filter file restricted processing to anterior–posterior phase-encoded DWI acquisitions, with <code>rec-norm</code> T1-weighted images preferred as the anatomical input.</p>
+<h2 id="voxel-and-surface-based-morphometry-cat12">Voxel- and Surface-Based Morphometry — CAT12<a class="headerlink" href="#voxel-and-surface-based-morphometry-cat12" title="Permanent link">&para;</a></h2>
+<p>Voxel- and surface-based morphometry were computed using the standalone build of the Computational Anatomy Toolbox (CAT12, CAT 26.0.rc3 r2874; Gaser et al., 2022), running on the free MATLAB Compiler Runtime and executed via Apptainer — no MATLAB license was required. This container is maintained by a separate companion project (<code>bagpipe</code>) that also uses it for cross-sectional brain-age inference; the scheduler's copy of the invocation is independently maintained so that the two projects' Slurm/cohort drivers do not share state. Processing was performed per session on the non-defaced, <code>rec-norm</code> T1-weighted image (the same selection rule used elsewhere in the pipeline, but explicitly independent of the defacing stage, since CAT12 output must remain comparable to the companion project's); when the acquisition was repeated within a session, the latest repetition with a readable header and the session's most common image dimensions was used. CAT12 was run in classic (non-BIDS-redirect) output mode, producing tissue segmentations, ROI-based volumetric summaries across six built-in atlases (Neuromorphometrics, LPBA40, COBRA, Thalamus, Thalamic Nuclei, SUIT), plus the same custom volumetric parcellations used for the diffusion MRI reconstruction stage below (all Schaefer 2018 cortical + Tian 2020 subcortical resolution/scale combinations, HCPex, and the individual Tian subcortical scales — converted once from the shared atlas pack into CAT12's own ROI-atlas format), and surface-based cortical thickness, gyrification, sulcal depth, fractal dimension, and area estimates via CAT12's surface extraction module. Because the standalone binary always exits successfully regardless of internal failure, completion was independently verified from the presence of the segmentation report XML and the full set of surface-metric output files.</p>
+<h2 id="cortical-surface-reconstruction-freesurfer">Cortical Surface Reconstruction — FreeSurfer<a class="headerlink" href="#cortical-surface-reconstruction-freesurfer" title="Permanent link">&para;</a></h2>
+<p>Cortical surface reconstruction was performed using FreeSurfer 8.1.0 (Fischl, 2012), executed via Apptainer. Unlike all other pipeline stages, FreeSurfer processing was scoped at the subject level rather than the session level, with a single job processing all available sessions for a given subject.</p>
+<p>The pipeline automatically selected between two processing strategies based on the number of available sessions. For subjects with a single session, a standard cross-sectional reconstruction was performed using <code>recon-all -all</code>. For subjects with two or more sessions, the full three-step longitudinal pipeline was executed (Reuter et al., 2012): (1) an independent cross-sectional <code>recon-all</code> for each session, (2) construction of an unbiased within-subject template via <code>recon-all -base</code> using all cross-sectional outputs as timepoints, and (3) longitudinal refinement of each session's reconstruction initialized from the template via <code>recon-all -long</code>. Already-completed steps (identified by the presence of <code>scripts/recon-all.done</code>) were automatically skipped, allowing failed jobs to resume without reprocessing.</p>
+<p>Anatomical image selection followed a two-step filtering procedure applied per session: (1) images containing "defaced" in the filename were excluded, and (2) <code>rec-norm</code> (bias-field corrected) variants were preferred when available. When a T2-weighted image was available for a session, it was included via the <code>-T2</code> and <code>-T2pial</code> flags to improve pial surface placement.</p>
+<h2 id="diffusion-mri-reconstruction-and-tractography-qsirecon">Diffusion MRI Reconstruction and Tractography — QSIRecon<a class="headerlink" href="#diffusion-mri-reconstruction-and-tractography-qsirecon" title="Permanent link">&para;</a></h2>
+<p>Reconstruction was performed using QSIRecon 1.2.0 (Cieslak et al., 2021), executed via Apptainer, according to the "gal_multishell_scalars" pipeline. QSIRecon operated on the preprocessed QSIPrep outputs and required FreeSurfer cortical reconstructions for anatomically constrained tractography. A hybrid surface/volume segmentation (HSVS) was created from FreeSurfer outputs (Smith et al., 2020), and FreeSurfer outputs were registered to the QSIRecon outputs. T1w-based spatial normalization calculated during preprocessing was used to map atlases from template space into alignment with the diffusion data. Brain masks from ANTs brain extraction (Avants et al., 2008) were used in all subsequent reconstruction steps. Many internal operations of QSIRecon used Nipype 1.9.1 (Gorgolewski et al., 2011; Gorgolewski et al., 2018), Nilearn 0.10.1 (Abraham et al., 2014), and DIPY 1.10.0 (Garyfallidis et al., 2014).</p>
+<h3 id="microstructural-model-fitting">Microstructural Model Fitting<a class="headerlink" href="#microstructural-model-fitting" title="Permanent link">&para;</a></h3>
+<p>Four diffusion microstructure models were fitted in native diffusion space.</p>
+<p><strong>Diffusion Kurtosis Imaging (DKI).</strong> Diffusion kurtosis imaging (Jensen et al., 2005) was computed using DIPY (Garyfallidis et al., 2014), including white matter tract integrity (WMTI) metrics.</p>
+<p><strong>Neurite Orientation Dispersion and Density Imaging (NODDI).</strong> The NODDI model (Zhang et al., 2012) was fit using the AMICO implementation (Daducci et al., 2015). All b-values were rounded to the closest 50.0 s/mm². The isotropic diffusivity constant was set to 0.003 mm²/s. The parallel diffusivity constant was set to 0.0017 mm²/s. Diffusion-weighted images were normalized to the mean non-diffusion-weighted (b0) signal to reduce intensity variation across volumes. For each voxel, the mean signal intensity was computed across all b0 volumes identified in the acquisition scheme. Voxelwise normalization factors were then defined as the reciprocal of these mean b0 values. To prevent division by noise-dominated or near-zero intensities, voxels with mean b0 signal below a fixed threshold (defined as b0 × mean of all positive b0 values) were excluded from normalization by setting their factors to zero. The resulting normalization factors were applied to each diffusion-weighted volume by voxelwise multiplication, yielding data expressed as signal intensity relative to the mean b0 image. Peak directions were estimated from a diffusion tensor model using OLS fitting in DIPY (Garyfallidis et al., 2014). The normalized root mean square error (NRMSE) and root mean square error (RMSE) between the measured and fitted signals were computed. Intracellular volume fraction (ICVF) and orientation dispersion maps were multiplied by the tissue fraction (1 − isotropic volume fraction) in AMICO to produce tissue-fraction-modulated maps (Parker et al., 2021). As AMICO does not save the tissue fraction map, the output tissue fraction map was separately reconstructed using custom Python code matching the AMICO implementation.</p>
+<p><strong>Mean Apparent Propagator MRI (MAP-MRI).</strong> MAP-MRI reconstruction (Ozarslan et al., 2013) was performed with DIPY 1.10.0 (Garyfallidis et al., 2014). Delta information was not provided, resulting in possibly imprecise MAP-MRI reconstruction. The isotropic MAP-MRI basis was used. B-values less than 50 s/mm² were treated as b0s for the purposes of modeling. The b-value threshold for scale factor estimation was set to 2000 s/mm². The CVXPY solver was set to None. The isotropic tissue diffusivity was set to the static diffusivity constant. The eigenvalue threshold was set to 0.0001. Positivity was enforced on a grid determined by the local positivity constraint (grid size 15, adaptive radius). The propagator was not constrained to be positive. The Laplacian of the MAP-MRI basis was used for regularization with a weighting of 0.2. The radial order of the MAP-MRI model was set to 6. Static tissue diffusivity was set to 0.0007 mm²/s.</p>
+<p><strong>Generalized Q-Sampling Imaging (GQI).</strong> Diffusion orientation distribution functions (ODFs) were reconstructed using generalized q-sampling imaging (GQI; Yeh et al., 2010) with a ratio of mean diffusion distance of 1.25 in DSI Studio (version 94b9c79). Scalar maps were subsequently exported.</p>
+<h3 id="template-registration">Template Registration<a class="headerlink" href="#template-registration" title="Permanent link">&para;</a></h3>
+<p>All native-space scalar maps from the four microstructural models were warped to the MNI152NLin2009cAsym template space (Fonov et al., 2009) using linear interpolation.</p>
+<h3 id="fiber-orientation-estimation-and-tractography">Fiber Orientation Estimation and Tractography<a class="headerlink" href="#fiber-orientation-estimation-and-tractography" title="Permanent link">&para;</a></h3>
+<p>Multi-tissue fiber response functions were loaded from precomputed files — group-average medians computed from a balanced sample of 1,426 subjects. Fiber orientation distributions (FODs) were estimated via constrained spherical deconvolution (CSD; Tournier et al., 2004, 2008) using the multi-shell multi-tissue variant (MSMT-CSD; Jeurissen et al., 2014) as implemented in MRTrix3 (Tournier et al., 2019). Maximum spherical harmonic order was set to 8 for all three tissue compartments (white matter, grey matter, and cerebrospinal fluid). FODs were intensity-normalized using mtnormalize (Raffelt et al., 2017).</p>
+<p>Five-tissue-type (5TT) segmentation images were generated from FreeSurfer outputs using the hybrid surface–volume segmentation (HSVS) algorithm (Smith et al., 2020). Two whole-brain tractography approaches were employed with anatomical constraints (ACT; Smith et al., 2012). Probabilistic tractography was performed using the iFOD2 algorithm (Tournier et al., 2010), generating 1,000,000 streamlines with lengths between 30 and 250 mm, with backtracking enabled and cropping at the grey matter–white matter interface. Deterministic tractography was performed using the SD_Stream algorithm with the same streamline count and length constraints. Both tractograms were filtered using SIFT2 (Smith et al., 2015) to improve the biological plausibility of streamline weights.</p>
+<h3 id="structural-connectivity">Structural Connectivity<a class="headerlink" href="#structural-connectivity" title="Permanent link">&para;</a></h3>
+<p>Structural connectivity matrices were constructed from both probabilistic and deterministic tractograms. The following atlases were used: the Schaefer Supplemented with Subcortical Structures (4S) atlas at 156-parcel resolution (Schaefer et al., 2018; Pauli et al., 2018; King et al., 2019; Najdenovska et al., 2018; Glasser et al., 2013), and the Schaefer 100-parcel 7-network parcellation combined with the Tian subcortical atlas at scale S1 (Schaefer et al., 2018; Tian et al., 2020). Cortical parcellations were mapped from template space to diffusion space using the T1w-based spatial normalization. For each atlas and tractography method, four connectivity measures were computed: (1) SIFT2-weighted streamline count with inverse-node-volume scaling, (2) mean streamline length, (3) raw streamline count, and (4) SIFT2-weighted streamline count. All matrices were symmetrized, used a search radius of 2 mm for streamline–parcel assignment, and retained self-connections (non-zero diagonal).</p>
+<h3 id="white-matter-bundle-tractometry">White Matter Bundle Tractometry<a class="headerlink" href="#white-matter-bundle-tractometry" title="Permanent link">&para;</a></h3>
+<p>Along-tract profiling was performed on the probabilistic (iFOD2) tractogram using pyAFQ (Kruper et al., 2021; Yeatman et al., 2012). The AFQ segmentation algorithm was applied to identify approximately 24 major white matter bundles. Tissue-property profiles were sampled at 100 equidistant nodes along each bundle using Gaussian weighting. Fractional anisotropy (FA) and mean diffusivity (MD) from diffusion tensor imaging were extracted as scalar measures. Key segmentation parameters included a distance threshold of 3 mm, distance-to-atlas threshold of 4 mm, minimum of 20 streamlines per bundle, and streamline length range of 50–250 mm.</p>
+<h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
+<p>Abraham, A., Pedregosa, F., Eickenberg, M., Gervais, P., Mueller, A., Kossaifi, J., Gramfort, A., Thirion, B., &amp; Varoquaux, G. (2014). Machine learning for neuroimaging with scikit-learn. <em>Frontiers in Neuroinformatics</em>, 8, 14.</p>
+<p>Avants, B. B., Epstein, C. L., Grossman, M., &amp; Gee, J. C. (2008). Symmetric diffeomorphic image registration with cross-correlation: Evaluating automated labeling of elderly and neurodegenerative brain. <em>Medical Image Analysis</em>, 12(1), 26–41.</p>
+<p>Cieslak, M., Cook, P. A., He, X., Yeh, F.-C., Dhollander, T., Adebimpe, A., ... &amp; Satterthwaite, T. D. (2021). QSIPrep: An integrative platform for preprocessing and reconstructing diffusion MRI data. <em>Nature Methods</em>, 18(7), 775–778.</p>
+<p>Daducci, A., Canales-Rodríguez, E. J., Zhang, H., Dyrby, T. B., Alexander, D. C., &amp; Thiran, J.-P. (2015). Accelerated Microstructure Imaging via Convex Optimization (AMICO) from diffusion MRI data. <em>NeuroImage</em>, 105, 32–44.</p>
+<p>Fischl, B. (2012). FreeSurfer. <em>NeuroImage</em>, 62(2), 774–781.</p>
+<p>Fonov, V. S., Evans, A. C., McKinstry, R. C., Almli, C. R., &amp; Collins, D. L. (2009). Unbiased nonlinear average age-appropriate brain templates from birth to adulthood. <em>NeuroImage</em>, 47(Supplement 1), S102.</p>
+<p>Garyfallidis, E., Brett, M., Amirbekian, B., Rokem, A., van der Walt, S., Descoteaux, M., &amp; Nimmo-Smith, I. (2014). Dipy, a library for the analysis of diffusion MRI data. <em>Frontiers in Neuroinformatics</em>, 8, 8.</p>
+<p>Glasser, M. F., Sotiropoulos, S. N., Wilson, J. A., Coalson, T. S., Fischl, B., Andersson, J. L., ... &amp; Jenkinson, M. (2013). The minimal preprocessing pipelines for the Human Connectome Project. <em>NeuroImage</em>, 80, 105–124.</p>
+<p>Gorgolewski, K. J., Burns, C. D., Madison, C., Clark, D., Halchenko, Y. O., Waskom, M. L., &amp; Ghosh, S. (2011). Nipype: A flexible, lightweight and extensible neuroimaging data processing framework in Python. <em>Frontiers in Neuroinformatics</em>, 5, 13.</p>
+<p>Gorgolewski, K. J., Esteban, O., Markiewicz, C. J., Ziegler, E., Ellis, D. G., Notter, M. P., ... &amp; Ghosh, S. (2018). Nipype. <em>Software</em>. Zenodo. https://doi.org/10.5281/zenodo.596855</p>
+<p>Gorgolewski, K. J., Auer, T., Calhoun, V. D., Craddock, R. C., Das, S., Duff, E. P., ... &amp; Poldrack, R. A. (2016). The brain imaging data structure, a format for organizing and describing outputs of neuroimaging experiments. <em>Scientific Data</em>, 3, 160044.</p>
+<p>Halchenko, Y. O., Goncalves, M., Ghosh, S., Velasco, P., Visconti di Oleggio Castello, M., Salo, T., ... &amp; Hanke, M. (2024). HeuDiConv — flexible DICOM conversion into structured directory layouts. <em>Journal of Open Source Software</em>, 9(99), 5839.</p>
+<p>Jenkinson, M., Beckmann, C. F., Behrens, T. E. J., Woolrich, M. W., &amp; Smith, S. M. (2012). FSL. <em>NeuroImage</em>, 62(2), 782–790.</p>
+<p>Jensen, J. H., Helpern, J. A., Ramani, A., Lu, H., &amp; Kaczynski, K. (2005). Diffusional kurtosis imaging: The quantification of non-Gaussian water diffusion by means of magnetic resonance imaging. <em>Magnetic Resonance in Medicine</em>, 53(6), 1432–1440.</p>
+<p>Jeurissen, B., Tournier, J.-D., Dhollander, T., Connelly, A., &amp; Sijbers, J. (2014). Multi-tissue constrained spherical deconvolution for improved analysis of multi-shell diffusion MRI data. <em>NeuroImage</em>, 103, 411–426.</p>
+<p>King, M., Hernandez-Castillo, C. R., Poldrack, R. A., Ivry, R. B., &amp; Diedrichsen, J. (2019). Functional boundaries in the human cerebellum revealed by a multi-domain task battery. <em>Nature Neuroscience</em>, 22(8), 1371–1378.</p>
+<p>Kruper, J., Yeatman, J. D., Richie-Halford, A., Bloom, D., Grotheer, M., Caffarra, S., ... &amp; Rokem, A. (2021). Evaluating the reliability of human brain white matter tractometry. <em>Aperture Neuro</em>, 1(1).</p>
+<p>Li, X., Morgan, P. S., Ashburner, J., Smith, J., &amp; Rorden, C. (2016). The first step for neuroimaging data analysis: DICOM to NIfTI conversion. <em>Journal of Neuroscience Methods</em>, 264, 47–56.</p>
+<p>Najdenovska, E., Alemán-Gómez, Y., Battistella, G., Descoteaux, M., Hagmann, P., Jacquemont, S., ... &amp; Bach Cuadra, M. (2018). In-vivo probabilistic atlas of human thalamic nuclei based on diffusion-weighted magnetic resonance imaging. <em>Scientific Data</em>, 5, 180270.</p>
+<p>Ozarslan, E., Koay, C. G., Shepherd, T. M., Komlosh, M. E., İrfanoğlu, M. O., Pierpaoli, C., &amp; Basser, P. J. (2013). Mean apparent propagator (MAP) MRI: A novel diffusion imaging method for mapping tissue microstructure. <em>NeuroImage</em>, 78, 16–32.</p>
+<p>Parker, C. S., Veale, T., Bocchetta, M., Slattery, C. F., Malone, I. B., Thomas, D. L., Schott, J. M., Cash, D. M., &amp; Zhang, H. (2021). Not all voxels are created equal: Reducing estimation bias in regional NODDI metrics using tissue-weighted means. <em>NeuroImage</em>, 245, 118749.</p>
+<p>Pauli, W. M., Nili, A. N., &amp; Tyszka, J. M. (2018). A high-resolution probabilistic in vivo atlas of human subcortical brain nuclei. <em>Scientific Data</em>, 5, 180063.</p>
+<p>Raffelt, D., Dhollander, T., Tournier, J.-D., Tabbara, R., Smith, R. E., Pierre, E., &amp; Connelly, A. (2017). Bias field correction and intensity normalisation for quantitative analysis of apparent fibre density. In <em>Proceedings of the International Society for Magnetic Resonance in Medicine</em> (Vol. 25, p. 3541).</p>
+<p>Reuter, M., Schmansky, N. J., Rosas, H. D., &amp; Fischl, B. (2012). Within-subject template estimation for unbiased longitudinal image analysis. <em>NeuroImage</em>, 61(4), 1402–1418.</p>
+<p>Schaefer, A., Kong, R., Gordon, E. M., Laumann, T. O., Zuo, X.-N., Holmes, A. J., ... &amp; Yeo, B. T. T. (2018). Local-global parcellation of the human cerebral cortex from intrinsic functional connectivity MRI. <em>Cerebral Cortex</em>, 28(9), 3095–3114.</p>
+<p>Smith, R. E., Tournier, J.-D., Calamante, F., &amp; Connelly, A. (2012). Anatomically-constrained tractography: Improved diffusion MRI streamlines tractography through effective use of anatomical information. <em>NeuroImage</em>, 62(3), 1924–1938.</p>
+<p>Smith, R. E., Tournier, J.-D., Calamante, F., &amp; Connelly, A. (2015). SIFT2: Enabling dense quantitative assessment of brain white matter connectivity using streamlines tractography. <em>NeuroImage</em>, 119, 338–351.</p>
+<p>Smith, R. E., Connelly, A., &amp; Calamante, F. (2020). Hybrid surface-volume segmentation for improved anatomically-constrained tractography. In <em>Proceedings of the International Society for Magnetic Resonance in Medicine</em> (Vol. 28).</p>
+<p>Tian, Y., Margulies, D. S., Breakspear, M., &amp; Zalesky, A. (2020). Topographic organization of the human subcortex unveiled with functional connectivity gradients. <em>Nature Neuroscience</em>, 23(11), 1421–1432.</p>
+<p>Tournier, J.-D., Calamante, F., Gadian, D. G., &amp; Connelly, A. (2004). Direct estimation of the fiber orientation density function from diffusion-weighted MRI data using spherical deconvolution. <em>NeuroImage</em>, 23(3), 1176–1185.</p>
+<p>Tournier, J.-D., Yeh, C.-H., Calamante, F., Cho, K.-H., Connelly, A., &amp; Lin, C.-P. (2008). Resolving crossing fibres using constrained spherical deconvolution: Validation using diffusion-weighted imaging phantom data. <em>NeuroImage</em>, 42(2), 617–625.</p>
+<p>Tournier, J.-D., Calamante, F., &amp; Connelly, A. (2010). Improved probabilistic streamlines tractography by 2nd order integration over fibre orientation distributions. In <em>Proceedings of the International Society for Magnetic Resonance in Medicine</em> (Vol. 18, p. 1670).</p>
+<p>Tournier, J.-D., Smith, R., Raffelt, D., Tabbara, R., Dhollander, T., Pietsch, M., ... &amp; Connelly, A. (2019). MRtrix3: A fast, flexible and open software framework for medical image processing and visualisation. <em>NeuroImage</em>, 202, 116137.</p>
+<p>Yeatman, J. D., Dougherty, R. F., Myall, N. J., Wandell, B. A., &amp; Feldman, H. M. (2012). Tract profiles of white matter properties: Automating fiber-tract quantification. <em>PLoS ONE</em>, 7(11), e49790.</p>
+<p>Yeh, F.-C., Wedeen, V. J., &amp; Tseng, W.-Y. I. (2010). Generalized q-sampling imaging. <em>IEEE Transactions on Medical Imaging</em>, 29(9), 1626–1635.</p>
+<p>Zhang, H., Schneider, T., Wheeler-Kingshott, C. A., &amp; Alexander, D. C. (2012). NODDI: Practical in vivo neurite orientation dispersion and density imaging of the human brain. <em>NeuroImage</em>, 61(4), 1000–1016.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "content.code.copy", "content.code.annotate", "search.suggest", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
